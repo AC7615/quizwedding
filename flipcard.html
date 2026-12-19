@@ -1,1 +1,664 @@
-
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新郎快问快答 · 星星人婚礼</title><style>
+*{box-sizing:border-box}
+body{margin:0;
+background:#f5e9cd;
+color:#69472f;
+font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+background-image:radial-gradient(#d5b77b66 1px,transparent 1px);
+background-size:24px 24px}
+main{max-width:780px;
+margin:auto;
+padding:18px 18px 28px;
+text-align:center}
+header{display:flex;
+align-items:center;
+justify-content:center;
+gap:16px}
+header img{width:118px;
+mix-blend-mode:multiply}
+h1{font-size:clamp(24px,5vw,38px);
+margin:0;
+color:#8b4937;
+letter-spacing:3px}
+small{letter-spacing:3px;
+color:#987951}
+.stats{display:flex;
+justify-content:center;
+gap:10px;
+margin:14px 0;
+flex-wrap:wrap}
+.stats span{border:1px solid #d8bd86;
+background:#fff8e8;
+border-radius:30px;
+padding:7px 15px;
+font-size:14px}
+.track{height:7px;
+background:#e9d8b4;
+border-radius:10px;
+margin:10px 0 18px;
+overflow:hidden}
+.track i{display:block;
+background:#c98957;
+height:100%;
+transition:width .3s}
+.scene{perspective:1100px}
+.flip{position:relative;
+height:clamp(320px,49vh,440px);
+transform-style:preserve-3d;
+transition:transform .55s;
+cursor:pointer}
+.flip.turned{transform:rotateY(180deg)}
+.face{position:absolute;
+inset:0;
+backface-visibility:hidden;
+-webkit-backface-visibility:hidden;
+border:2px solid #c79d61;
+border-radius:30px;
+background:#fff9e9;
+box-shadow:0 7px 0 #d9bd87,0 12px 30px #98713e22;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:22px 25px;
+overflow:hidden}
+.face:before{content:'';
+position:absolute;
+inset:8px;
+border:1px dashed #d7b57a;
+border-radius:22px;
+pointer-events:none}
+.back{transform:rotateY(180deg);
+background:#fff4d8}
+.ribbon{font-size:13px;
+letter-spacing:3px;
+background:#ebd4a4;
+border-radius:30px;
+padding:6px 18px;
+z-index:1}
+.question{font-size:clamp(24px,4.5vw,37px);
+font-weight:800;
+line-height:1.45;
+white-space:pre-line;
+margin:17px 0;
+z-index:1}
+.answer{font-size:clamp(21px,4vw,34px);
+font-weight:800;
+line-height:1.45;
+white-space:pre-line;
+margin:15px 0;
+z-index:1}
+.mascot{height:98px;
+max-width:45%;
+object-fit:contain;
+mix-blend-mode:multiply}
+.spark{position:absolute;
+color:#d6a344;
+font-size:25px}
+.s1{left:22px;
+top:22px}
+.s2{right:23px;
+bottom:24px}
+.hint{font-size:13px;
+color:#997c59;
+margin-top:8px}
+button{font:inherit;
+font-weight:700;
+border:0;
+border-radius:14px;
+padding:12px 20px;
+cursor:pointer;
+color:#69472f;
+background:#ead3a3;
+touch-action:manipulation}
+button:disabled{opacity:.38;
+cursor:default}
+.actions,.nav{display:flex;
+gap:10px;
+justify-content:center;
+margin-top:19px;
+flex-wrap:wrap}
+.actions button{flex:1;
+max-width:270px}
+.yes{background:#78966a;
+color:white}
+.no{background:#c66e61;
+color:white}
+.primary{background:#9c6548;
+color:white}
+.nav button{padding:10px 16px}
+.status{min-height:24px;
+margin:12px 0 0;
+color:#95623e;
+font-weight:700}
+.dots{display:flex;
+gap:6px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:15px}
+.dots button{padding:0;
+width:28px;
+height:28px;
+font-size:11px;
+border-radius:50%}
+.dots .current{outline:2px solid #9c6548;
+outline-offset:2px}
+.dots .good{background:#78966a;
+color:white}
+.dots .bad{background:#c66e61;
+color:white}
+dialog{border:2px solid #c79d61;
+border-radius:26px;
+background:#fff8e8;
+color:#69472f;
+text-align:center;
+padding:26px;
+width:min(90vw,390px);
+box-shadow:0 12px 60px #563b3555}
+dialog::backdrop{background:#48322388}
+.dice{display:flex;
+justify-content:center;
+gap:18px;
+margin:24px 0}
+.die{width:78px;
+height:78px;
+background:#fff;
+border:2px solid #d7b57a;
+border-radius:16px;
+display:grid;
+grid-template:repeat(3,1fr)/repeat(3,1fr);
+padding:12px;
+box-shadow:0 5px 0 #d7b57a}
+.pip{border-radius:50%;
+background:#8e493c;
+width:12px;
+height:12px;
+align-self:center;
+justify-self:center}
+.rolling{animation:shake .15s infinite alternate}
+@keyframes shake{to{transform:rotate(12deg) translateY(-5px)}
+}
+[hidden]{display:none!important}
+@media(max-height:480px) and (orientation:landscape){main{padding:8px 18px}
+header img{width:68px}
+.flip{height:250px}
+.mascot{height:65px}
+.question,.answer{margin:8px 0}
+.stats{margin:5px}
+.actions,.nav{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){.flip{transition:none}
+}
+body{background:#fff5e4;
+background-image:none}
+main{max-width:580px;
+padding:10px 12px 18px}
+header,.dots,main>p.hint,.face .spark,.face .mascot,.face .hint{display:none!important}
+.stats{margin:4px 0 8px}
+.stats span{font-size:12px;
+padding:5px 10px}
+.track{margin:0 0 10px}
+.flip{height:auto;
+aspect-ratio:1169/1279}
+.face,.face.back{background:url(assets/asset-01.png) center/100% 100% no-repeat;
+border:0;
+border-radius:0;
+box-shadow:none;
+padding:0;
+display:block}
+.face:before{display:none}
+.face .ribbon{position:absolute;
+top:59%;
+left:50%;
+transform:translateX(-50%);
+padding:3px 10px;
+font-size:clamp(10px,2.8vw,14px);
+white-space:nowrap;
+background:#f9e7c9;
+color:#8a512e}
+.face .question,.face .answer{position:absolute;
+top:65%;
+left:22%;
+width:56%;
+height:23%;
+margin:0;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow-wrap:anywhere;
+font-size:clamp(13px,3.9vw,25px);
+line-height:1.25;
+color:#78461f}
+.face .answer{font-size:clamp(12px,3.5vw,23px)}
+.actions,.nav{margin-top:10px}
+.status:empty{display:none}
+.status{min-height:0}
+.nav button{flex:1}
+.nav #reset{flex:0 0 auto;
+font-size:12px}
+.yes{background:#90a273}
+.no{background:#d38d7a}
+.primary{background:#a36f4e}
+/* One visible surface: the front/back content is exchanged at the edge of the flip. */
+.flip,.flip.turned{aspect-ratio:1199/1312;
+transform:none;
+transform-style:flat;
+transition:none;
+isolation:isolate;
+will-change:transform}
+.flip .face{backface-visibility:visible;
+-webkit-backface-visibility:visible;
+transform:none;
+isolation:isolate}
+.flip .face .ribbon{top:60%;
+font-size:clamp(10px,2.6vw,14px);
+line-height:1.25;
+max-width:80%}
+.card-copy{position:absolute;
+top:66%;
+left:19%;
+width:62%;
+height:22%;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:4px;
+overflow:hidden;
+line-height:1.42;
+color:#78461f;
+font-weight:800;
+text-align:center}
+.card-copy span{display:block;
+width:100%;
+white-space:pre-line;
+overflow-wrap:anywhere;
+word-break:normal}
+.card-copy[data-answer="true"]{font-weight:750}
+@media(prefers-reduced-motion:reduce){.flip{will-change:auto}
+}
+main{max-width:670px}
+.card-stage{display:grid;
+grid-template-columns:40px minmax(0,1fr) 40px;
+gap:5px;
+align-items:center}
+.card-stage .scene{min-width:0}
+.side-arrow{display:flex;
+align-items:center;
+justify-content:center;
+width:40px;
+height:46px;
+padding:0;
+background:#f8e4bd;
+color:#956037;
+border:1px solid #dbb881;
+border-radius:50%;
+font-size:36px;
+font-family:Arial,sans-serif;
+font-weight:400;
+line-height:1;
+box-shadow:0 2px 0 #d5ad78;
+touch-action:manipulation;
+transition:background .15s,color .15s}
+.side-arrow:active:not(:disabled){background:#e7c695;
+color:#78461f;
+box-shadow:none}
+.side-arrow:focus-visible,.sound-toggle:focus-visible{outline:2px solid #9c6548;
+outline-offset:2px}
+.side-arrow:disabled{opacity:.32;
+box-shadow:none}
+.sound-toggle{border:1px solid #d8bd86;
+background:#fff8e8;
+border-radius:30px;
+padding:4px 11px;
+font-size:15px;
+line-height:1.2;
+min-width:29px}
+.sound-toggle[aria-pressed="false"]{opacity:.55;
+text-decoration:line-through}
+.stats{align-items:center;
+gap:5px}
+@media(max-width:480px){main{padding:8px 5px 16px}
+.card-stage{grid-template-columns:30px minmax(0,1fr) 30px;
+gap:2px}
+.side-arrow{width:30px;
+height:42px;
+font-size:30px}
+.stats span{padding:5px 7px}
+.stats{gap:4px}
+}
+.top-controls{display:flex;
+align-items:center;
+justify-content:flex-end;
+gap:7px;
+margin:0 0 5px}
+.reset-top{font-size:12px;
+white-space:nowrap;
+padding:6px 10px;
+border:1px solid #d8bd86;
+border-radius:20px;
+color:#845633;
+background:#fff8e8}
+.reset-top:focus-visible{outline:2px solid #9c6548;
+outline-offset:2px}
+.reset-buttons{display:flex;
+gap:10px;
+justify-content:center;
+margin-top:20px}
+.reset-buttons button{flex:1}
+@media(max-width:480px){.stats{justify-content:space-between}
+.top-controls{margin-left:auto}
+.reset-top{padding:5px 8px;
+font-size:11px}
+}
+.top-controls{flex-wrap:wrap}
+.final-jump{background:#f5d5c5;
+border-color:#cc977e;
+color:#984a39}
+#flip.final-card .ribbon{background:#f3d7ad;
+color:#a04c37;
+border:1px solid #cb976f;
+font-weight:800;
+letter-spacing:.5px}
+#flip.final-card .card-copy{color:#914e34}
+#finalJump:disabled,#shuffle:disabled{opacity:.4}
+@media(max-width:480px){.top-controls{gap:4px}
+.top-controls button{font-size:11px;
+padding:5px 7px}
+}
+</style><main>
+<header>
+<img id="couple" alt="星星人婚礼">
+<div>
+<small>✦ WEDDING GAME ✦</small>
+<h1>新郎快问快答</h1>
+<small>星星人 · 爱情大考验</small>
+</div>
+</header>
+<div class="top-controls">
+<button id="shuffle" class="reset-top" title="打乱尚未判定的普通题">⤨ 随机打乱</button>
+<button id="finalJump" class="reset-top final-jump" title="进入最后的通关题">♥ 最终题</button>
+<button id="sound" class="sound-toggle" aria-label="关闭音效" aria-pressed="true" title="关闭音效">♪</button>
+<button id="reset" class="reset-top" title="重新开始">↻ 重新开始</button>
+</div>
+<div class="stats">
+<span id="count">
+</span>
+<span id="score">
+</span>
+<span id="total">
+</span>
+</div>
+<div class="track">
+<i id="bar">
+</i>
+</div>
+<div class="card-stage">
+<button id="prev" class="side-arrow" aria-label="上一题" title="上一题">‹</button>
+<div class="scene" id="scene">
+<div class="flip" id="flip" role="button" tabindex="0" aria-label="翻转卡片">
+<div class="face">
+<div class="ribbon" id="label">
+</div>
+<div class="card-copy" id="copy">
+<span id="cardtext">
+</span>
+</div>
+</div>
+</div>
+</div>
+<button id="next" class="side-arrow" aria-label="下一题" title="下一题">›</button>
+</div>
+<div class="actions" id="actions">
+<button class="yes" id="yes">✓ 答对</button>
+<button class="no" id="no">✕ 答错 · 掷骰子</button>
+</div>
+<div class="status" id="status" aria-live="polite">
+</div>
+<div class="dots" id="dots">
+</div>
+<p class="hint">答错掷两颗骰子，点数相加就是红包数量。</p>
+</main>
+<dialog id="modal">
+<div class="ribbon">红包惩罚</div>
+<h2>新郎，来掷骰子！</h2>
+<div class="dice">
+<div class="die" id="d1">
+</div>
+<div class="die" id="d2">
+</div>
+</div>
+<p id="result">两颗骰子的点数相加</p>
+<button id="accept" hidden>确认红包数量</button>
+</dialog>
+<dialog id="finish">
+<img id="endimg" width="150" style="mix-blend-mode:multiply" alt="">
+<h2>爱情大考验完成！</h2>
+<p id="summary">
+</p>
+<button id="closefinish" class="primary">查看答题记录</button>
+</dialog>
+<dialog id="resetDialog">
+<h2>重新开始游戏？</h2>
+<p>将清除全部答题及红包记录。</p>
+<div class="reset-buttons">
+<button id="cancelReset">取消</button>
+<button class="primary" id="confirmReset">重新开始</button>
+</div>
+</dialog>
+<dialog id="finalDialog">
+<h2>进入最终通关题？</h2>
+<p>尚未判定的普通题将跳过，已累计的红包保留。<br>最后一题为新郎的婚后承诺。</p>
+<div class="reset-buttons">
+<button id="cancelFinal">取消</button>
+<button class="primary" id="confirmFinal">进入最终题</button>
+</div>
+</dialog>
+<script>
+const qa=[["第一次见面在哪里？", "Sushi Zanmai"], ["第一次约会她穿了什么？", "黑白格子的上衣"], ["新娘的手机号码是多少？", "0143955938"], ["新娘身份证号码后四位是什么？", "5848"], ["新娘最常叫新郎的昵称是什么？", "bibi"], ["新娘送新郎的第一份礼物是什么？", "Braun Buffel 钱包"], ["你的哪个习惯最容易惹她生气？", "说话不算话，约定好要马上回家，却没有准时回家。"], ["新娘生气时，最快哄好她的方法是什么？", "zorry"], ["她最喜欢收集什么？一共大约有多少只？", "星星人，不计大小，前后约40只。"], ["你们一起去过的地方，她最喜欢哪里？为什么？", "日本，因为第一次看到雪。"], ["她最想去哪里旅行？为什么？", "韩国，因为看太多韩剧，想去拍摄现场参观。"], ["新娘的鞋号是多少？", "36"], ["新娘最新的近视度数是多少？", "左眼 350 度\n右眼 300 度"], ["你们是哪年哪月哪日正式在一起的？", "25.12.2022"], ["你是哪一天向她求婚的？", "19.09.2025"], ["你们是哪一天领证的？", "05.06.2026"], ["说出她最吸引你的5个优点。", "美丽、身材好、贴心、守时、可爱。\n贴心：当你累的时候，她会和你撒娇。"], ["请向新娘许下一个婚后会一直为她做的承诺。", "没有标准答案。\n请新郎亲口许下一个真诚、具体、能够坚持的承诺。"]], imgs=["assets/asset-02.jpg", "assets/asset-03.jpg", "assets/asset-04.jpg", "assets/asset-05.jpg", "assets/asset-06.jpg", "assets/asset-07.jpg", "assets/asset-08.jpg", "assets/asset-09.jpg", "assets/asset-10.jpg", "assets/asset-11.jpg", "assets/asset-12.jpg", "assets/asset-13.jpg", "assets/asset-14.jpg"];
+const $=id=>document.getElementById(id);
+const FINAL=17, normalOrder=()=>Array.from({length:17},(_,n)=>n);
+let i=0,order=normalOrder(),finalStarted=false,flipped=false,records=Array(18).fill(null),pending=0,busy=false;
+try{let s=JSON.parse(localStorage.getItem('starWeddingQuizOriginalV2'));
+ if(s&&Array.isArray(s.records)&&s.records.length===18){records=s.records;
+i=Math.max(0,Math.min(17,Number(s.i)||0));
+if(Array.isArray(s.order)&&s.order.length===17&&new Set(s.order).size===17&&s.order.every(n=>Number.isInteger(n)&&n>=0&&n<17))order=s.order;
+finalStarted=!!s.finalStarted||i===FINAL;
+if(finalStarted)i=FINAL;
+}
+}catch(e){}
+function save(){try{localStorage.setItem('starWeddingQuizOriginalV2',JSON.stringify({i,records,order,finalStarted}))}catch(e){}}
+$('couple').src=$('endimg').src=imgs[0];
+function stats(){let right=records.filter(x=>x===0).length,wrong=records.filter(x=>x>0).length,sum=records.reduce((a,b)=>a+(b||0),0);
+return {right,wrong,sum}}let animation=null,flipToken=0;
+// Original synthesized sound effects: no external files, music or network requests.
+let audio=null,soundOn=true;
+try{soundOn=localStorage.getItem('starWeddingSound')!=='off'}catch(e){}
+function syncSound(){const b=$('sound');
+b.setAttribute('aria-pressed',String(soundOn));
+b.setAttribute('aria-label',soundOn?'关闭音效':'开启音效');
+b.title=soundOn?'关闭音效':'开启音效';
+b.textContent=soundOn?'♪':'♪×'}
+function getAudio(){if(!soundOn)return null;
+try{const Audio=window.AudioContext||window.webkitAudioContext;
+if(!Audio)return null;
+if(!audio)audio=new Audio();
+if(audio.state==='suspended')audio.resume().catch(()=>{});
+return audio}catch(e){return null}}
+function tone(ctx,f,t,d,v=.075,type='sine',end=f){const o=ctx.createOscillator(),g=ctx.createGain(),start=ctx.currentTime+t;
+o.type=type;
+o.frequency.setValueAtTime(f,start);
+o.frequency.exponentialRampToValueAtTime(Math.max(40,end),start+d);
+g.gain.setValueAtTime(.001,start);
+g.gain.exponentialRampToValueAtTime(v,start+.008);
+g.gain.exponentialRampToValueAtTime(.001,start+d);
+o.connect(g);
+g.connect(ctx.destination);
+o.start(start);
+o.stop(start+d+.01)}
+function playSound(kind){const c=getAudio();
+if(!c)return;
+try{if(kind==='flip'){tone(c,520,0,.10,.045,'sine',750);
+tone(c,850,.095,.13,.045,'sine',625)}else if(kind==='next'){tone(c,680,0,.09,.055,'triangle',920)}else if(kind==='correct'){[659,784,1047].forEach((f,j)=>tone(c,f,j*.09,.22,.06,'sine'))}else if(kind==='wrong'){tone(c,390,0,.13,.065,'triangle',270);
+tone(c,260,.13,.19,.055,'triangle',180)}else if(kind==='dice'){tone(c,390+Math.random()*270,0,.045,.045,'triangle',120);
+tone(c,180,0,.06,.025,'triangle',90)}else if(kind==='result'){[740,988,1175].forEach((f,j)=>tone(c,f,j*.075,.22,.05,'sine'))}}catch(e){}}
+$('sound').onclick=()=>{soundOn=!soundOn;
+try{localStorage.setItem('starWeddingSound',soundOn?'on':'off')}catch(e){}syncSound();
+if(soundOn)playSound('next')};
+syncSound();
+const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof $('flip').animate==='function';
+function fitText(){const box=$('copy'),span=$('cardtext');
+if(!box.clientWidth)return;
+let size=Math.min(flipped?28:30,Math.max(14,$('flip').clientWidth*(flipped?.055:.06)));
+span.style.fontSize=size+'px';
+while(span.scrollHeight>box.clientHeight-8&&size>9){size-=.5;
+span.style.fontSize=size+'px'}}
+function paintCard(){let final=i===FINAL;
+$('label').textContent=final?(flipped?'真心告白 · 通关判定':'♥ 最终通关题 ♥'):(flipped?'参考答案':`第 ${String(order.indexOf(i)+1).padStart(2,'0')} 题`);
+$('cardtext').textContent=qa[i][flipped?1:0];
+$('copy').dataset.answer=String(flipped);
+$('flip').classList.toggle('final-card',final);
+$('flip').setAttribute('aria-label',flipped?'显示题目':'揭晓答案');
+fitText()}
+function render(){let s=stats(),final=i===FINAL,judged=records[i]!==null;
+ $('count').textContent=final?'最终通关题':`第 ${order.indexOf(i)+1} / 17 题`;
+ $('score').textContent=`答对 ${s.right} · 答错 ${s.wrong}`;
+$('total').textContent=`红包 ${s.sum} 封`;
+ $('bar').style.width=(final&&judged?100:(s.right+s.wrong)/18*100)+'%';
+ paintCard();
+$('yes').disabled=$('no').disabled=!!animation||!flipped||judged;
+ $('status').textContent=judged?(records[i]===0?'答对啦！ ♡':`答错 · 红包 ${records[i]} 封`):(final?'请新郎亲口许下承诺，再由姐妹团判定。':'');
+ $('yes').textContent=final?'✓ 通过':'✓ 答对';
+$('no').textContent=final?'✕ 未通过 · 掷骰子':'✕ 答错 · 掷骰子';
+ $('prev').disabled=finalStarted||order.indexOf(i)===0;
+ $('next').disabled=final&&!judged;
+ $('next').textContent=final?'✓':'›';
+$('next').setAttribute('aria-label',final?'查看通关结果':'下一题');
+$('next').title=final?'查看通关结果':'下一题';
+ $('shuffle').disabled=finalStarted||!order.some(n=>records[n]===null);
+$('finalJump').disabled=finalStarted;
+save()
+}
+function stopFlip(){flipToken++;
+if(animation){animation.cancel();
+animation=null}}
+function go(j){if(finalStarted&&j!==FINAL)return;
+stopFlip();
+i=j;
+if(j===FINAL)finalStarted=true;
+flipped=false;
+render()}
+function randomize(){if(finalStarted)return;
+let done=order.filter(n=>records[n]!==null),remaining=order.filter(n=>records[n]===null);
+if(!remaining.length)return;
+for(let k=remaining.length-1;
+k>0;
+k--){let j=Math.floor(Math.random()*(k+1));
+[remaining[k],remaining[j]]=[remaining[j],remaining[k]]}order=done.concat(remaining);
+playSound('next');
+go(remaining[0])}
+$('shuffle').onclick=randomize;
+$('finalJump').onclick=()=>{if(!finalStarted)$('finalDialog').showModal()};
+$('cancelFinal').onclick=()=>$('finalDialog').close();
+$('confirmFinal').onclick=()=>{$('finalDialog').close();
+playSound('next');
+go(FINAL)};
+async function turn(){if(animation)return;
+playSound('flip');
+if(!motion()){flipped=!flipped;
+render();
+return}const token=++flipToken;
+const card=$('flip');
+$('yes').disabled=$('no').disabled=true;
+try{animation=card.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(90deg)'}],{duration:190,easing:'ease-in',fill:'forwards'});
+await animation.finished;
+if(token!==flipToken)return;
+animation.cancel();
+flipped=!flipped;
+paintCard();
+animation=card.animate([{transform:'rotateY(-90deg)'},{transform:'rotateY(0deg)'}],{duration:230,easing:'ease-out',fill:'forwards'});
+await animation.finished;
+if(token!==flipToken)return;
+animation.cancel();
+animation=null;
+render()}catch(e){if(token===flipToken){if(animation)animation.cancel();
+animation=null;
+render()}}}
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitText).observe($('flip'));
+else addEventListener('resize',fitText);
+$('flip').onclick=turn;
+$('flip').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();
+turn()}};
+$('yes').onclick=()=>{if(records[i]===null&&flipped){records[i]=0;
+playSound('correct');
+render()}};
+const faces=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+function draw(id,n){let el=$(id);
+el.replaceChildren();
+for(let p of faces[n]){let d=document.createElement('span');
+d.className='pip';
+d.style.gridRow=Math.floor(p/3)+1;
+d.style.gridColumn=p%3+1;
+el.append(d)}}function rand(){return 1+Math.floor(Math.random()*6)}$('no').onclick=()=>{if(!flipped||records[i]!==null||busy||$('modal').open)return;
+playSound('wrong');
+pending=0;
+draw('d1',rand());
+draw('d2',rand());
+$('result').textContent='骰子滚动中…';
+$('accept').hidden=true;
+$('modal').showModal();
+rollDice()};
+$('modal').addEventListener('cancel',e=>e.preventDefault());
+function rollDice(){if(busy||pending)return;
+getAudio();
+playSound('dice');
+busy=true;
+['d1','d2'].forEach(x=>$(x).classList.add('rolling'));
+let t=setInterval(()=>{draw('d1',rand());
+draw('d2',rand());
+playSound('dice')},85);
+setTimeout(()=>{clearInterval(t);
+let a=rand(),b=rand();
+draw('d1',a);
+draw('d2',b);
+['d1','d2'].forEach(x=>$(x).classList.remove('rolling'));
+pending=a+b;
+busy=false;
+playSound('result');
+$('result').textContent=`${a} + ${b} = ${pending} 封红包！`;
+$('accept').hidden=false},950)}
+$('accept').onclick=()=>{if(!pending||busy)return;
+records[i]=pending;
+pending=0;
+$('modal').close();
+render()};
+$('prev').onclick=()=>{let pos=order.indexOf(i);
+if(!finalStarted&&pos>0){playSound('next');
+go(order[pos-1])}};
+$('next').onclick=()=>{if(i!==FINAL){playSound('next');
+let pos=order.indexOf(i);
+go(pos<16?order[pos+1]:FINAL);
+return}if(records[FINAL]===null)return;
+stopFlip();
+render();
+playSound('result');
+let s=stats(),skipped=records.slice(0,17).filter(x=>x===null).length;
+$('summary').textContent=`最终通关题已完成！答对 ${s.right} 题 · 答错 ${s.wrong} 题 · 跳过 ${skipped} 题 · 红包共 ${s.sum} 封`;
+$('finish').showModal()};
+$('closefinish').onclick=()=>$('finish').close();
+$('reset').onclick=()=>{$('resetDialog').showModal()};
+$('cancelReset').onclick=()=>$('resetDialog').close();
+$('confirmReset').onclick=()=>{stopFlip();
+records=Array(18).fill(null);
+order=normalOrder();
+finalStarted=false;
+pending=0;
+busy=false;
+$('resetDialog').close();
+playSound('next');
+go(0)};
+render();
+</script></html>
